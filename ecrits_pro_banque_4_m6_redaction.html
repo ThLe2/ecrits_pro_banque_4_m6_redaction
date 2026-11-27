@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier de rédaction — Rédiger une lettre</title>
+
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.mail{background:#fff;border:1px solid var(--filet);border-radius:10px;margin:14px 0;overflow:hidden}
+.mail .ent{background:#F7F1F5;border-bottom:1px solid var(--filet);padding:10px 16px;font-size:14px}
+.mail .txt{padding:14px 18px;font-size:15px}.mail p{margin:0 0 9px}
+textarea.redac{width:100%;box-sizing:border-box;min-height:360px;padding:12px 14px;border:1.5px solid #D9C7D3;border-radius:8px;font:inherit;font-size:15px;line-height:1.55;background:#fff}
+textarea.redac:disabled{background:#F7F1F5;color:#4A4A4A}
+.cpt{font-size:13px;color:var(--gris-moyen);margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.fige{display:inline-block;background:#F4E6EE;color:var(--prune-fonce);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:20px}
+.etape{display:none}.etape.on{display:block}
+.grille label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--filet);font-size:15px}
+.grille input{width:20px;height:20px;margin-top:2px;accent-color:var(--ok);flex:none}
+.score{background:var(--prune-fonce);color:#fff;border-radius:10px;padding:16px 20px;margin:16px 0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.score .gros{font-family:Georgia,serif;font-size:30px;font-weight:700}.score .lib{font-size:14.5px;color:#EAD3E3}
+.msg{font-weight:700;font-size:14px;color:var(--ko)}
+
+#depot .depot-f{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 4px}
+#depot .depot-f label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--prune-fonce,#5E1349);flex:1 1 200px}
+#depot .depot-f input{margin-top:4px;padding:10px 12px;border:1px solid #D9C7D3;border-radius:8px;font:inherit;font-size:15px;font-weight:400;color:#3C3C3C;background:#fff}
+#depot .depot-b{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0 6px}
+#depot .depot-b button{display:inline-flex;align-items:center;gap:8px;background:var(--prune,#8C1E70);color:#fff;border:0;padding:12px 22px;border-radius:8px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#depot .depot-b button:hover{background:var(--prune-fonce,#5E1349)}
+#depot #pdfErr{color:var(--ko,#B23B3B);font-weight:700;font-size:14px}
+#depot #pdfOk{color:var(--ok,#2F7A4F);font-weight:700;font-size:14px}
+#depot .aide{font-size:12.5px;color:var(--gris-moyen,#8A7A85);margin:6px 0 0}
+#depot .aide a{color:var(--prune,#8C1E70)}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Écrits professionnels 4 · banque <span>/</span> Module 6</div><h1>Rédiger une lettre</h1><p class="sous">Atelier de rédaction — une lettre complète, présentée et formulée</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>La situation</h2>
+<div class="carte"><p>Vous êtes conseiller ou conseillère à l'agence de Wasquehal. M. Pascal Fabre vient d'ouvrir un compte courant. Vous lui adressez par courrier son identifiant de banque en ligne ; son code d'accès provisoire lui parvient par un courrier séparé. Il devra modifier ce code à sa première connexion. Rédigez la lettre complète : en-tête, destinataire, lieu et date, référence, objet, formule d'appel, corps, formule de politesse et signature.</p><div class="enc ci"><span class="t">LES INFORMATIONS</span><ul style="margin:6px 0 0;padding-left:20px"><li>Expéditeur : Agence de Wasquehal, 12 place de la République, 59290 Wasquehal · 03 20 00 00 00 · www.banque-exemple.fr</li><li>Destinataire : M. Pascal Fabre, 40 rue Royale, 59000 Lille</li><li>N° de client : 0260334 · Identifiant de banque en ligne : 81 47 22 06</li><li>Date : la date du jour</li></ul></div></div>
+
+<h2><span class="num">2 ·</span>Votre version</h2>
+<div class="carte">
+<div class="enc"><span class="t">CE QUE VOUS FAITES</span>Rédigez votre version dans le cadre ci-dessous. Le copier-coller est désactivé : écrivez votre texte vous-même. <b>Une fois validée, votre version est figée</b> et la proposition de réponse s'affiche.</div>
+<textarea class="redac" id="txt" spellcheck="false" placeholder="Rédigez ici…"></textarea>
+<p class="cpt" id="cpt">0 mot · 60 mots au minimum</p>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px">
+ <button class="btn" id="valider" disabled>Valider ma version et voir la proposition</button><span id="fige"></span>
+</div>
+</div>
+
+<div class="etape" id="etape2">
+<h2><span class="num">3 ·</span>Une proposition de réponse</h2>
+<div class="carte">
+<p>D'autres formulations sont possibles. Comparez la vôtre phrase par phrase : chacune des informations doit y figurer, dans le même ordre logique.</p>
+<div class="mail"><div class="txt"><p>Agence de Wasquehal — 12 place de la République — 59290 Wasquehal — 03 20 00 00 00 — www.banque-exemple.fr</p><p>Monsieur Pascal Fabre — 40 rue Royale — 59000 Lille</p><p>Wasquehal, le 29 septembre 2026</p><p>N° de client : 0260334</p><p>Objet : votre identifiant de banque en ligne</p><p>Monsieur,</p><p>Vous venez d'ouvrir un compte courant dans notre agence, et nous vous remercions de votre confiance.</p><p>Vous trouverez ci-dessous votre identifiant, qui vous permettra d'accéder à votre espace de banque en ligne :</p><p>— Identifiant : 81 47 22 06</p><p>Votre code d'accès provisoire vous parviendra par un courrier séparé. Pour votre sécurité, il vous sera demandé de le modifier dès votre première connexion.</p><p>Nous restons à votre disposition pour vous accompagner dans vos premières opérations et vous prions de recevoir, Monsieur, nos salutations distinguées.</p><p>Éloïse Martin — Conseillère clientèle, agence de Wasquehal</p></div></div>
+<h3 style="color:#5E1349">Relisez votre version avec la grille</h3>
+<p>Cochez chaque point que votre version respecte. Soyez exigeant : c'est ce regard que votre formateur portera sur vos écrits de l'évaluation.</p>
+<div class="grille" id="grille"></div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px"><button class="btn" id="valider2">Valider ma relecture</button><span id="fige2"></span></div>
+</div>
+</div>
+
+<div class="etape" id="etape3">
+<h2><span class="num">4 ·</span>Votre bilan</h2>
+<div class="score"><span class="gros" id="sc"></span><span class="lib">points de la grille respectés, selon votre relecture</span></div>
+<div class="carte"><div class="enc" id="remarque"></div></div>
+
+</div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>
+/* ---------- PDF à déposer dans 360Learning (jsPDF 2.5.1) ----------
+   Module commun à toutes les activités du DA : bandeau prune, identité,
+   score, titres, paragraphes, tableaux, blocs de correction, pied de page
+   TMK et numérotation. Le texte passe par txt() : balises retirées et
+   caractères hors WinAnsi remplacés, sans quoi jsPDF les rend en charabia. */
+const PDFTMK = (function(){
+ const C = {prune:[94,19,73], rose:[199,123,170], pale:[244,230,238], filet:[232,220,229],
+            texte:[60,60,60], gris:[138,122,133], ok:[47,122,79], ko:[178,59,59], moyen:[176,120,20]};
+ const W = new Set('€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ');
+ const REMPL = {'①':'1)','②':'2)','③':'3)','④':'4)','⑤':'5)','⑥':'6)','→':'->','≤':'<=','≥':'>=',
+   '✓':'','✔':'','✗':'','✘':'','◐':'','↻':'','⬇':'',' ':' ',' ':' ',' ':' ','‑':'-','‐':'-'};
+ function txt(s){
+  if(s===null||s===undefined) return '';
+  const d = document.createElement('div');
+  d.innerHTML = String(s).replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|li|div)>/gi,'\n');
+  let t = d.textContent;
+  t = [...t].map(c => c in REMPL ? REMPL[c] : c).join('');
+  t = [...t].filter(c => { const k = c.charCodeAt(0); return c==='\n' || (k>=32 && k<256) || W.has(c); }).join('');
+  return t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').replace(/ {2,}/g,' ').trim();
+ }
+ function dispo(){ return !!(window.jspdf && window.jspdf.jsPDF); }
+
+ function creer(o){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({unit:'mm', format:'a4'});
+  const PW = doc.internal.pageSize.getWidth(), PH = doc.internal.pageSize.getHeight();
+  const M = 15, LARG = PW - 2*M, BAS = PH - 18;
+  let y = 0;
+  const couleur = (c)=>doc.setTextColor(c[0],c[1],c[2]);
+  const fond = (c)=>doc.setFillColor(c[0],c[1],c[2]);
+  const trait = (c)=>doc.setDrawColor(c[0],c[1],c[2]);
+  const place = (h)=>{ if(y + h > BAS){ doc.addPage(); y = M; return true; } return false; };
+  const lignes = (s, l, taille, style)=>{ doc.setFont('helvetica', style||'normal'); doc.setFontSize(taille); return doc.splitTextToSize(txt(s), l); };
+  const LH = (taille)=>taille*0.42;
+
+  // ---- bandeau
+  const d = o.date || new Date();
+  const dd = d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+  const tl = lignes(o.titre, LARG, 15, 'bold');
+  const hb = 20 + tl.length*6.3 + (o.sous ? 5 : 0);
+  fond(C.prune); doc.rect(0,0,PW,hb,'F'); fond(C.rose); doc.rect(0,hb,PW,1.4,'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(234,211,227);
+  doc.text(txt(o.bandeau).toUpperCase(), M, 10);
+  doc.setFontSize(15); doc.setTextColor(255,255,255); doc.text(tl, M, 18);
+  if(o.sous){ doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(234,211,227); doc.text(txt(o.sous), M, 18 + tl.length*6.3); }
+  y = hb + 7;
+
+  // ---- identité
+  fond(C.pale); doc.roundedRect(M, y, LARG, 17, 2, 2, 'F');
+  doc.setFont('helvetica','bold'); doc.setFontSize(8); couleur(C.prune); doc.text('STAGIAIRE', M+4, y+5.5);
+  doc.setFontSize(12); couleur(C.texte); doc.text(txt(o.stagiaire || 'Non renseigné'), M+4, y+12);
+  doc.setFont('helvetica','normal'); doc.setFontSize(8.5); couleur(C.gris);
+  doc.text('Réalisé le ' + dd, PW-M-4, y+12, {align:'right'});
+  y += 23;
+
+  const api = {
+   doc, txt,
+   score(gros, lib, etat){
+    place(22);
+    fond(etat==='ko' ? C.ko : (etat==='moyen' ? C.moyen : (etat==='ok' ? C.ok : C.prune)));
+    doc.roundedRect(M, y, LARG, 18, 2, 2, 'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(19); doc.setTextColor(255,255,255); doc.text(txt(gros), M+5, y+12);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10);
+    const l = doc.splitTextToSize(txt(lib), LARG-60); doc.text(l, PW-M-5, y+ (l.length>1 ? 8 : 11), {align:'right'});
+    y += 24; return api;
+   },
+   h(titre){
+    place(16);
+    y += 2; doc.setFont('helvetica','bold'); doc.setFontSize(12.5); couleur(C.prune); doc.text(txt(titre), M, y+4);
+    trait(C.filet); doc.setLineWidth(0.5); doc.line(M, y+6.5, PW-M, y+6.5);
+    y += 11; return api;
+   },
+   p(s, opt){
+    opt = opt||{}; const t = opt.taille||10;
+    const l = lignes(s, LARG - (opt.retrait||0), t, opt.style);
+    couleur(opt.couleur||C.texte);
+    for(const x of l){ place(LH(t)+1); doc.text(x, M+(opt.retrait||0), y+LH(t)); y += LH(t)+0.9; }
+    y += opt.apres===undefined ? 2.5 : opt.apres; return api;
+   },
+   encadre(titre, s, etat){
+    const coul = etat==='ko' ? C.ko : (etat==='moyen' ? C.moyen : (etat==='ok' ? C.ok : C.rose));
+    const l = lignes(s, LARG-10, 9.8);
+    const h = 9 + l.length*(LH(9.8)+0.9) + 3;
+    place(Math.min(h, 60));
+    if(y + h > BAS){ // trop long pour une page : on l'écrit en paragraphes
+      api.p(titre, {style:'bold', taille:9, couleur:coul, apres:1}); return api.p(s);
+    }
+    fond([252,249,251]); doc.rect(M, y, LARG, h, 'F'); fond(coul); doc.rect(M, y, 1.6, h, 'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(8.5); couleur(coul); doc.text(txt(titre).toUpperCase(), M+5, y+5.5);
+    doc.setFont('helvetica','normal'); doc.setFontSize(9.8); couleur(C.texte);
+    doc.text(l, M+5, y+10.5, {lineHeightFactor:1.25});
+    y += h + 4; return api;
+   },
+   /* tableau : head = ['A','B'], rows = [[..],[..]], largeurs en fractions, etats facultatifs par ligne */
+   table(head, rows, fr, etats){
+    const larg = fr.map(f=>f*LARG), pad = 1.8, t = 8.8, lh = LH(t)+0.6;
+    const entete = ()=>{
+      const hl = head.map((h,i)=>lignes(h, larg[i]-2*pad, t, 'bold'));
+      const hh = Math.max(...hl.map(l=>l.length))*lh + 2*pad;
+      fond(C.pale); doc.rect(M, y, LARG, hh, 'F'); couleur(C.prune); doc.setFont('helvetica','bold'); doc.setFontSize(t);
+      let x = M; hl.forEach((l,i)=>{ doc.text(l, x+pad, y+pad+lh-0.8); x += larg[i]; });
+      y += hh;
+    };
+    place(20); entete();
+    rows.forEach((r,k)=>{
+      const cl = r.map((c,i)=>lignes(c, larg[i]-2*pad, t, i===0?'bold':'normal'));
+      const hr = Math.max(...cl.map(l=>l.length))*lh + 2*pad;
+      if(place(hr)) entete();
+      if(k%2===1){ fond([252,249,251]); doc.rect(M, y, LARG, hr, 'F'); }
+      let x = M;
+      cl.forEach((l,i)=>{
+        const e = etats && etats[k] && i===r.length-1 ? etats[k] : null;
+        couleur(e==='ok' ? C.ok : e==='ko' ? C.ko : e==='moyen' ? C.moyen : C.texte);
+        doc.setFont('helvetica', (i===0 || e) ? 'bold' : 'normal'); doc.setFontSize(t);
+        doc.text(l, x+pad, y+pad+lh-0.8); x += larg[i];
+      });
+      trait(C.filet); doc.setLineWidth(0.2); doc.line(M, y+hr, PW-M, y+hr);
+      y += hr;
+    });
+    y += 5; return api;
+   },
+   /* bloc de correction : barre verte ou rouge, titre, lignes de texte */
+   bloc(titre, items, etat){
+    const coul = etat==='ko' ? C.ko : (etat==='ok' ? C.ok : C.rose);
+    const parts = items.filter(x=>x).map(x=>typeof x==='string' ? {s:x} : x);
+    const tl = lignes(titre, LARG-8, 9.6, 'bold');
+    const pl = parts.map(p=>({l:lignes(p.s, LARG-8, 9.2, p.style), p}));
+    const h = 4 + tl.length*(LH(9.6)+0.8) + pl.reduce((s,x)=>s + x.l.length*(LH(9.2)+0.8) + 1.2, 0) + 2;
+    if(h < BAS - M) place(h);
+    const y0 = y, p0 = doc.internal.getCurrentPageInfo().pageNumber;
+    y += 4;
+    couleur(etat==='ko' ? C.ko : C.prune); doc.setFont('helvetica','bold'); doc.setFontSize(9.6);
+    for(const x of tl){ place(5); doc.text(x, M+5, y+LH(9.6)-0.6); y += LH(9.6)+0.8; }
+    pl.forEach(({l,p})=>{
+      doc.setFont('helvetica', p.style||'normal'); doc.setFontSize(9.2); couleur(p.couleur ? C[p.couleur] : C.texte);
+      for(const x of l){ if(place(5)) {} doc.text(x, M+5, y+LH(9.2)-0.6); y += LH(9.2)+0.8; }
+      y += 1.2;
+    });
+    if(doc.internal.getCurrentPageInfo().pageNumber === p0){
+      fond(coul); doc.rect(M, y0+1, 1.5, y-y0, 'F');
+    }
+    y += 4; return api;
+   },
+   espace(h){ y += h; return api; },
+   finir(){
+    const n = doc.internal.getNumberOfPages();
+    for(let i=1;i<=n;i++){
+      doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(8); couleur(C.gris);
+      doc.text('TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A', PW/2, PH-8, {align:'center'});
+      doc.text(i + ' / ' + n, PW-M, PH-8, {align:'right'});
+    }
+    return api;
+   },
+   enregistrer(nom){
+    api.finir();
+    try { doc.save(nom); } catch(e) { window.open(doc.output('bloburl'), '_blank'); }
+    return api;
+   },
+   ouvrir(){ api.finir(); window.open(doc.output('bloburl'), '_blank'); return api; }
+  };
+  return api;
+ }
+ function nomFichier(prefixe, stagiaire){
+  const n = (stagiaire||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  return prefixe + (n ? '_' + n : '') + '_' + new Date().toISOString().slice(0,10) + '.pdf';
+ }
+ /* Branche le bloc « PDF à déposer » de la page : champs nom/prénom, bouton, secours.
+    o.identite() renvoie le nom déjà connu (QCM avec écran d'identité) ou null ;
+    o.construire(stagiaire) renvoie l'objet PDF prêt ; o.prefixe nomme le fichier. */
+ function lms(){ const p = new URLSearchParams(location.search); return p.get('lms')==='1' || p.get('contexte')==='lms'; }
+ function brancher(o){
+  const racine = document.getElementById('depot'); if(!racine) return {rafraichir(){}};
+  if(lms()) document.querySelectorAll('.depot360').forEach(e=>e.style.display='none');
+  const champs = document.getElementById('pdfChamps');
+  const connu = ()=> o.identite ? o.identite() : null;
+  const rafraichir = ()=>{ if(champs) champs.style.display = connu() ? 'none' : ''; };
+  rafraichir();
+  const err = document.getElementById('pdfErr');
+  const qui = ()=>{
+    if(connu()) return connu();
+    const n = document.getElementById('pdfNom').value.trim(), p = document.getElementById('pdfPrenom').value.trim();
+    if(n.length<2 || p.length<2){ if(lms() && !n && !p) return ''; err.textContent = 'Indiquez votre nom et votre prénom : ils figurent sur le PDF que vous déposez.'; return null; }
+    return p + ' ' + n.toUpperCase();
+  };
+  const faire = (ouvrir)=>{
+    err.textContent = '';
+    if(!dispo()){ err.textContent = "Le module PDF n'a pas pu se charger. Vérifiez votre connexion, puis rechargez la page."; return; }
+    const s = qui(); if(s===null) return;
+    const pdf = o.construire(s);
+    if(ouvrir) pdf.ouvrir(); else pdf.enregistrer(nomFichier(o.prefixe, s));
+    document.getElementById('pdfOk').textContent = 'PDF généré. ' + (lms() ? '' : 'Déposez-le maintenant dans 360Learning.');
+  };
+  document.getElementById('pdfBtn').addEventListener('click', ()=>faire(false));
+  document.getElementById('pdfOuvrir').addEventListener('click', e=>{ e.preventDefault(); faire(true); });
+
+  return {rafraichir};
+ }
+ return {creer, txt, dispo, nomFichier, brancher, lms};
+})();
+
+['paste','drop'].forEach(ev=>document.addEventListener(ev,e=>{ if(e.target.tagName==='TEXTAREA') e.preventDefault(); }));
+const GRILLE = ["L'en-tête est complet : expéditeur à gauche, destinataire à droite, puis lieu et date.", "La référence (n° de client) et un objet précis précèdent la formule d'appel « Monsieur, ».", "Le contexte rappelle l'ouverture du compte, en commençant si possible par « vous ».", "L'identifiant est présenté clairement ; le code n'apparaît pas dans la lettre, et la consigne de modification est donnée.", "Une formule de convivialité, puis une formule de politesse qui reprend « Monsieur » entre virgules.", "La signature indique prénom, nom et fonction ; aucune faute d'accord."];
+const MODELE = ["Agence de Wasquehal — 12 place de la République — 59290 Wasquehal — 03 20 00 00 00 — www.banque-exemple.fr", "Monsieur Pascal Fabre — 40 rue Royale — 59000 Lille", "Wasquehal, le 29 septembre 2026", "N° de client : 0260334", "Objet : votre identifiant de banque en ligne", "Monsieur,", "Vous venez d'ouvrir un compte courant dans notre agence, et nous vous remercions de votre confiance.", "Vous trouverez ci-dessous votre identifiant, qui vous permettra d'accéder à votre espace de banque en ligne :", "— Identifiant : 81 47 22 06", "Votre code d'accès provisoire vous parviendra par un courrier séparé. Pour votre sécurité, il vous sera demandé de le modifier dès votre première connexion.", "Nous restons à votre disposition pour vous accompagner dans vos premières opérations et vous prions de recevoir, Monsieur, nos salutations distinguées.", "Éloïse Martin — Conseillère clientèle, agence de Wasquehal"];
+const MIN = 60;
+const txt = document.getElementById('txt');
+const mots = s => (s.match(/[A-Za-zÀ-ÿœŒ0-9][A-Za-zÀ-ÿœŒ0-9'’-]*/g)||[]).length;
+txt.addEventListener('input',()=>{ const n = mots(txt.value); document.getElementById('cpt').textContent = n + (n>1?' mots':' mot') + ' · ' + MIN + ' mots au minimum'; document.getElementById('valider').disabled = n < MIN; });
+let coche = [], score = 0;
+document.getElementById('valider').addEventListener('click',()=>{
+  if(mots(txt.value) < MIN) return;
+  txt.disabled = true; const b = document.getElementById('valider'); b.disabled = true; b.textContent = 'Version validée';
+  document.getElementById('fige').innerHTML = '<span class="fige">Version figée</span>';
+  document.getElementById('grille').innerHTML = GRILLE.map((g,k)=>`<label><input type="checkbox" id="g${k}"> <span>${g}</span></label>`).join('');
+  document.getElementById('etape2').classList.add('on');
+  document.getElementById('etape2').scrollIntoView({behavior:'smooth'});
+});
+function remarque(s, n){
+  if(s === n) return "Votre version respecte tous les points de la grille. Vérifiez encore l'orthographe mot à mot : c'est le dernier contrôle avant l'envoi.";
+  if(s >= n - 2) return "Votre version est solide. Reprenez les points non cochés : ils indiquent les réflexes à travailler avant l'évaluation.";
+  return "Plusieurs points de la grille ne sont pas respectés. Relisez la proposition de réponse et la fiche mémo du module, puis réécrivez votre version au brouillon en suivant la grille.";
+}
+document.getElementById('valider2').addEventListener('click',()=>{
+  coche = GRILLE.map((g,k)=>document.getElementById('g'+k).checked);
+  GRILLE.forEach((g,k)=>document.getElementById('g'+k).disabled = true);
+  score = coche.filter(x=>x).length;
+  const b = document.getElementById('valider2'); b.disabled = true; b.textContent = 'Relecture validée';
+  document.getElementById('fige2').innerHTML = '<span class="fige">Relecture figée</span>';
+  document.getElementById('sc').textContent = score + ' / ' + GRILLE.length;
+  document.getElementById('remarque').innerHTML = '<span class="t">CE QUE VOUS EN FAITES</span>' + remarque(score, GRILLE.length);
+  document.getElementById('etape3').classList.add('on');
+  document.getElementById('etape3').scrollIntoView({behavior:'smooth'});
+});
+PDFTMK.brancher({prefixe:"Redaction_M6", construire:(stag)=>{
+  const P = PDFTMK.creer({bandeau:"Écrits professionnels 4 · banque / Module 6", titre:"Atelier de rédaction — Rédiger une lettre", sous:'Votre version, votre relecture et la proposition de réponse', stagiaire:stag});
+  P.score(score + ' / ' + GRILLE.length, 'points de la grille respectés, selon votre relecture', score===GRILLE.length?'ok':score>=GRILLE.length-2?'moyen':'ko');
+  P.encadre('Ce que vous en faites', remarque(score, GRILLE.length));
+  P.h('Votre version');
+  P.bloc('Telle que vous l\'avez validée', txt.value.split(/\n/).map(l=>l.trim()?l:' '));
+  P.h('Votre relecture');
+  P.table(['Point de la grille','Respecté'], GRILLE.map((g,k)=>[g, coche[k]?'Oui':'Non']), [.84,.16], coche.map(c=>c?'ok':'ko'));
+  P.h('Une proposition de réponse');
+  P.bloc('Proposition', MODELE);
+  return P;
+}});
+</script>
+</body></html>
